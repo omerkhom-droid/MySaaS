@@ -11,16 +11,17 @@ $(function () {
         $('#roleForm')[0].reset();
 
         $('#role_id').val('');
+        $('#role_level').val('');
 
         $('.permission-item').prop('checked', false);
         $('.select-group').prop('checked', false);
 
         $('#role_name_error').text('');
+        $('#role_level_error').text('');
 
         $('#roleModalTitle').text('إضافة دور');
 
         $('#roleModal').modal('show');
-
     });
 
 });

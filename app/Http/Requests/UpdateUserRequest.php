@@ -2,28 +2,36 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateUserRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
         return [
-            //
+            'company_id' => 'required|exists:companies,id',
+            'branch_id'  => 'required|exists:branches,id',
+
+            'name'  => 'required|string|max:255',
+
+            'email' => [
+                'required',
+                'email',
+                'max:255',
+                Rule::unique('users', 'email')->ignore($this->user),
+            ],
+
+            'password' => 'nullable|string|min:5|confirmed',
+
+            'role' => 'required|exists:roles,name',
+
+            'is_active' => 'required|boolean',
         ];
     }
 }

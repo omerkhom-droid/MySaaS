@@ -61,6 +61,15 @@ class Company extends Model
     | Relationships
     |--------------------------------------------------------------------------
     */
+    public function setting()
+    {
+        return $this->hasOne(CompanySetting::class);
+    }
+    
+    public function branches()
+    {
+        return $this->hasMany(Branch::class);
+    }
 
     public function subscription()
     {
@@ -70,11 +79,6 @@ class Company extends Model
     public function creator()
     {
         return $this->belongsTo(User::class, 'created_by');
-    }
-
-    public function branches()
-    {
-        return $this->hasMany(Branch::class);
     }
 
     public function users()

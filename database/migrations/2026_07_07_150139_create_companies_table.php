@@ -47,10 +47,11 @@ return new class extends Migration
 
             $table->boolean('is_active')->default(true);
 
-            $table->foreignId('created_by')
-                ->nullable()
-                ->constrained('users')
-                ->nullOnDelete();
+            // $table->foreignId('created_by')
+            //     ->nullable()
+            //     ->constrained('users')
+            //     ->nullOnDelete();
+            $table->unsignedBigInteger('created_by')->nullable();
 
             $table->timestamps();
 

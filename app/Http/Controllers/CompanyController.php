@@ -110,7 +110,7 @@ class CompanyController extends Controller
 
     public function store(StoreCompanyRequest $request)
     {
-        Company::create([
+        $company = Company::create([
 
             'subscription_id' => $request->subscription_id,
 
@@ -143,6 +143,7 @@ class CompanyController extends Controller
             'created_by' => auth()->id(),
 
         ]);
+        $company->setting()->create([]);
 
         return response()->json([
             'status' => true,

@@ -28,14 +28,14 @@
             </a>
 
             <div class="collapse show" id="usersMenu">
+                @can('عرض المستخدمين')
+                    <a href="{{ route('users.index') }}"
+                       class="submenu {{ request()->routeIs('users.*') ? 'active' : '' }}">
 
-                <a href="{{ route('users.index') }}"
-                   class="submenu {{ request()->routeIs('users.*') ? 'active' : '' }}">
+                        المستخدمون
 
-                    المستخدمون
-
-                </a>
-
+                    </a>
+                @endcan
                 <a href="{{ route('roles.index') }}"
                    class="submenu {{ request()->routeIs('roles.*') ? 'active' : '' }}">
 
@@ -76,13 +76,23 @@
                     <span>الاشتراكات</span>
 
                 </a>
-                
-                <a href="#" class="submenu">
-                    الشركات
-                </a>
+            
+                <a href="{{ route('companies.index') }}"
+                   class="nav-link submenu {{ request()->routeIs('companies.*') ? 'active' : '' }}">
 
-                <a href="#" class="submenu">
-                    الفروع
+                    <i class="bi bi-buildings"></i>
+
+                    <span>الشركات</span>
+
+                </a>
+            
+                <a href="{{ route('branches.index') }}"
+                   class="nav-link submenu {{ request()->routeIs('branches.*') ? 'active' : '' }}">
+
+                    <i class="bi bi-buildings"></i>
+
+                    <span>الفروع</span>
+
                 </a>
 
             </div>
